@@ -1,0 +1,75 @@
+@model TARge25Shop.Models.Library.LoanCreateViewModel
+
+@{
+    ViewData["Title"] = "Vormista uus laenutus";
+    bool canCreateLoan = Model.AvailableBooks.Any() && Model.Readers.Any();
+}
+
+<partial name="_LibraryNav" />
+
+<div class="app-card">
+    <div class="app-page-header">
+        <div class="header-title-group">
+            <h1 class="h2">Vormista uus laenutus</h1>
+        </div>
+    </div>
+
+    @if (!Model.AvailableBooks.Any())
+    {
+        <div class="alert alert-warning rounded-3 mb-3">
+            Ühtegi vaba raamatut pole hetkel saadaval.
+            <a asp-controller="Library" asp-action="CreateBook" class="fw-bold ms-1">Lisa uus raamat</a>.
+        </div>
+    }
+
+    @if (!Model.Readers.Any())
+    {
+        <div class="alert alert-warning rounded-3 mb-3">
+            Ühtegi lugejat pole veel registreeritud.
+            <a asp-controller="Library" asp-action="CreateReader" class="fw-bold ms-1">Lisa uus lugeja</a>.
+        </div>
+    }
+
+    @if (canCreateLoan)
+    {
+        <form asp-controller="Library" asp-action="CreateLoan" method="post">
+            @Html.AntiForgeryToken()
+            <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+            <div class="mb-3 row">
+                <label asp-for="BookId" class="col-sm-3 col-form-label fw-semibold"></label>
+                <div class="col-sm-9">
+                    <select asp-for="BookId" asp-items="Model.AvailableBooks" class="form-select"></select>
+                    <span asp-validation-for="BookId" class="text-danger small"></span>
+                </div>
+            </div>
+
+            <div class="mb-4 row">
+                <label asp-for="ReaderId" class="col-sm-3 col-form-label fw-semibold"></label>
+                <div class="col-sm-9">
+                    <select asp-for="ReaderId" asp-items="Model.Readers" class="form-select"></select>
+                    <span asp-validation-for="ReaderId" class="text-danger small"></span>
+                </div>
+            </div>
+
+            <div class="d-flex gap-2">
+                <button type="submit" class="btn btn-primary">
+                    Kinnita laenutus
+                </button>
+                <a asp-controller="Library" asp-action="Loans" class="btn btn-secondary">
+                    Tagasi laenutuste juurde
+                </a>
+            </div>
+        </form>
+    }
+    else
+    {
+        <a asp-controller="Library" asp-action="Index" class="btn btn-secondary">
+            Tagasi kataloogi
+        </a>
+    }
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

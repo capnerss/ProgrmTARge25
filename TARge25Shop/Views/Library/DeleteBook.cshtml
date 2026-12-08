@@ -1,0 +1,65 @@
+@model TARge25Shop.Models.Library.BookDeleteViewModel
+
+@{
+    ViewData["Title"] = "Kustuta raamat";
+}
+
+<partial name="_LibraryNav" />
+
+<div class="app-card">
+    <div class="app-page-header">
+        <div class="header-title-group">
+            <h1 class="h2 text-danger">Kustuta raamat</h1>
+        </div>
+    </div>
+
+    @if (Model.HasActiveLoan)
+    {
+        <div class="alert alert-warning rounded-3 mb-4">
+            <strong>Hoiatus:</strong> See raamat on praegu välja laenutatud. Aktiivse laenutusega raamatut ei lubata kustutada.
+        </div>
+    }
+    else if (Model.TotalLoansCount > 0)
+    {
+        <div class="alert alert-warning rounded-3 mb-4">
+            <strong>Hoiatus:</strong> Selle raamatuga on seotud <strong>@Model.TotalLoansCount</strong> varasemat laenutust. Laenutusajaloo ja võõrvõtme tervikluse säilitamiseks on kustutamine tõkestatud.
+        </div>
+    }
+
+    <dl class="row mb-4">
+        <dt class="col-sm-3">Pealkiri</dt>
+        <dd class="col-sm-9 fw-semibold">@Model.Title</dd>
+
+        <dt class="col-sm-3">Autor</dt>
+        <dd class="col-sm-9">@Model.Author</dd>
+
+        <dt class="col-sm-3">Ilmumisaasta</dt>
+        <dd class="col-sm-9">@Model.PublishedYear</dd>
+
+        <dt class="col-sm-3">Saadavus</dt>
+        <dd class="col-sm-9">
+            @if (Model.IsAvailable)
+            {
+                <span class="badge bg-success">Saadaval</span>
+            }
+            else
+            {
+                <span class="badge bg-warning text-dark">Laenutuses</span>
+            }
+        </dd>
+
+        <dt class="col-sm-3">Seotud laenutusi</dt>
+        <dd class="col-sm-9">@Model.TotalLoansCount</dd>
+    </dl>
+
+    <form asp-controller="Library" asp-action="DeleteBookConfirmed" method="post" class="d-flex gap-2">
+        @Html.AntiForgeryToken()
+        <input type="hidden" name="id" value="@Model.Id" />
+        <button type="submit" class="btn btn-danger">
+            Kinnita kustutamine
+        </button>
+        <a asp-controller="Library" asp-action="Index" class="btn btn-secondary">
+            Tagasi nimekirja
+        </a>
+    </form>
+</div>

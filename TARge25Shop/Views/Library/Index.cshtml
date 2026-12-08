@@ -1,0 +1,138 @@
+@model TARge25Shop.Models.Library.BookCatalogViewModel
+
+@{
+    ViewData["Title"] = "Raamatukogu — Raamatud";
+    int rowNumber = 1;
+}
+
+<partial name="_LibraryNav" />
+
+<div class="app-card">
+    <div class="app-page-header">
+        <div class="header-title-group">
+            <h1 class="h2"> Raamatukogu kataloog</h1>
+        </div>
+        <div class="d-flex flex-wrap gap-2">
+            <a asp-controller="Library" asp-action="CreateBook" class="btn btn-primary">
+               Lisa uus raamat
+            </a>
+            <a asp-controller="Library" asp-action="CreateLoan" class="btn btn-outline-primary">
+                Uus laenutus
+            </a>
+        </div>
+    </div>
+
+    <!-- LINQ Search & Filter Form -->
+    <form asp-controller="Library" asp-action="Index" method="get" class="p-3 mb-4 rounded-3 border" style="background-color: var(--brand-orange-light);">
+        <div class="row g-3 align-items-end">
+            <div class="col-md-3">
+                <label class="form-label fw-semibold mb-1">Pealkiri</label>
+                <input type="text" name="title" value="@Model.SearchTitle" class="form-control" placeholder="Otsi pealkirja järgi..." />
+            </div>
+            <div class="col-md-3">
+                <label class="form-label fw-semibold mb-1">Autor</label>
+                <input type="text" name="author" value="@Model.SearchAuthor" class="form-control" placeholder="Otsi autori järgi..." />
+            </div>
+            <div class="col-md-2">
+                <label class="form-label fw-semibold mb-1">Ilmumisaasta</label>
+                <input type="number" name="year" value="@Model.SearchYear" class="form-control" placeholder="Nt 2020" />
+            </div>
+            <div class="col-md-2">
+                <div class="form-check mb-2">
+                    <input class="form-check-input" type="checkbox" name="onlyBorrowed" value="true" id="onlyBorrowedCheck" @(Model.OnlyBorrowed ? "checked" : null) />
+                    <label class="form-check-label fw-semibold" for="onlyBorrowedCheck">
+                        Ainult laenutuses
+                    </label>
+                </div>
+            </div>
+            <div class="col-md-2 d-flex gap-2">
+                <button type="submit" class="btn btn-primary w-100">
+                    Otsi
+                </button>
+                <a asp-controller="Library" asp-action="Index" class="btn btn-secondary" title="Tühjenda filtrid">
+                    <i class="bi bi-x-lg"></i>
+                </a>
+            </div>
+        </div>
+    </form>
+
+    @if (!Model.Books.Any())
+    {
+        <div class="text-center py-5 text-muted">
+            <p class="mb-0">Raamatuid ei leitud. Lisa uus raamat või muuda otsingutingimusi.</p>
+        </div>
+    }
+    else
+    {
+        <div class="table-responsive">
+            <table class="table table-hover">
+                <thead>
+                    <tr>
+                        <th scope="col">Nr</th>
+                        <th scope="col">Pealkiri</th>
+                        <th scope="col">Autor</th>
+                        <th scope="col">Ilmumisaasta</th>
+                        <th scope="col">Saadavus</th>
+                        <th scope="col" class="text-end">Tegevused</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var book in Model.Books)
+                    {
+                        <tr>
+                            <td class="fw-bold text-muted">@rowNumber</td>
+                            <td class="fw-semibold">@book.Title</td>
+                            <td>@book.Author</td>
+                            <td><span class="badge bg-light text-dark border">@book.PublishedYear</span></td>
+                            <td>
+                                @if (book.IsAvailable)
+                                {
+                                    <span class="badge bg-success">Saadaval</span>
+                                }
+                                else
+                                {
+                                    <span class="badge bg-warning text-dark">
+                                        Laenutuses
+                                        @if (!string.IsNullOrWhiteSpace(book.ActiveBorrowerName))
+                                        {
+                                            <span>(@book.ActiveBorrowerName)</span>
+                                        }
+                                    </span>
+                                }
+                            </td>
+                            <td class="text-end">
+                                <div class="d-inline-flex flex-wrap gap-1 justify-content-end">
+                                    @if (book.IsAvailable)
+                                    {
+                                        <a asp-controller="Library" asp-action="CreateLoan" asp-route-bookId="@book.Id" class="btn btn-sm btn-outline-primary">
+                                            Laenuta
+                                        </a>
+                                    }
+                                    else if (book.ActiveLoanId.HasValue)
+                                    {
+                                        <form asp-controller="Library" asp-action="ReturnBook" method="post" class="d-inline">
+                                            @Html.AntiForgeryToken()
+                                            <input type="hidden" name="loanId" value="@book.ActiveLoanId.Value" />
+                                            <input type="hidden" name="returnTo" value="Index" />
+                                            <button type="submit" class="btn btn-sm btn-success">
+                                                Tagasta
+                                            </button>
+                                        </form>
+                                    }
+
+                                    <a asp-controller="Library" asp-action="EditBookTitle" asp-route-id="@book.Id" class="btn btn-sm btn-primary">
+                                        Muuda pealkirja
+                                    </a>
+                                    <a asp-controller="Library" asp-action="DeleteBook" asp-route-id="@book.Id" class="btn btn-sm btn-outline-danger">
+                                        Kustuta
+                                    </a>
+                                </div>
+                            </td>
+                        </tr>
+                        rowNumber++;
+                    }
+                </tbody>
+            </table>
+        </div>
+    }
+</div>
