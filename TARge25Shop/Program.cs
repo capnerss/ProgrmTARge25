@@ -25,6 +25,7 @@ namespace TARge25Shop
             builder.Services.AddScoped<IDrinkServices, DrinkServices>();
             builder.Services.Configure<EmailSettings>(builder.Configuration.GetSection("EmailSettings"));
             builder.Services.AddScoped<IEmailsServices, EmailsServices>();
+            builder.Services.AddScoped<ILibraryServices, LibraryServices>();
 
             // Database connection configuration (EF Core + SQL Server)
             builder.Services.AddDbContext<TARge25ShopContext>(options =>
