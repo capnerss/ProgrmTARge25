@@ -39,27 +39,35 @@
                         <li class="nav-item">
                             <a class="nav-link" asp-area="" asp-controller="Home" asp-action="Privacy">Privacy</a>
                         </li>
-                        <li class="nav-item">
-                            <a class="nav-link" asp-area="" asp-controller="Spaceship" asp-action="Index" id="SpaceshipNavigation">Spaceship</a>
-                        </li>
-                        <li class="nav-item">
-                            <a class="nav-link" asp-area="" asp-controller="Kindergarten" asp-action="Index">Kindergarten</a>
-                        </li>
-                        <li class="nav-item">
-                            <a class="nav-link" asp-area="" asp-controller="RealEstate" asp-action="Index">RealEstate</a>
-                        </li>
-                        <li class="nav-item">
-                            <a class="nav-link" asp-area="" asp-controller="Drinks" asp-action="Index">Drinks</a>
-                        </li>
-                        <li class="nav-item">
-                            <a class="nav-link" asp-area="" asp-controller="Emails" asp-action="Index">Emails</a>
-                        </li>
-                        <li class="nav-item">
-                        <a class="nav-link" asp-area="" asp-controller="ChuckNorris" asp-action="Index">
-                            Jokes
-                        </a>
-                        </li>
-                    </ul>
+                         @if (signInManager.IsSignedIn(User))
+                            {
+                                <li class="nav-item">
+                                    <a class="nav-link" asp-area="" asp-controller="Spaceship" asp-action="Index" id="SpaceshipNavigation">Spaceship</a>
+                                </li>
+                                <li class="nav-item">
+                                    <a class="nav-link" asp-area="" asp-controller="Kindergarten" asp-action="Index">Kindergarten</a>
+                                </li>
+                                <li class="nav-item">
+                                    <a class="nav-link" asp-area="" asp-controller="RealEstate" asp-action="Index">RealEstate</a>
+                                </li>
+                                <li class="nav-item">
+                                    <a class="nav-link" asp-area="" asp-controller="Drinks" asp-action="Index">Drinks</a>
+                                </li>
+                                <li class="nav-item">
+                                    <a class="nav-link" asp-area="" asp-controller="Emails" asp-action="Index">Emails</a>
+                                </li>
+                                <li class="nav-item">
+                                    <a class="nav-link" asp-area="" asp-controller="ChuckNorris" asp-action="Index">
+                                        Jokes
+                                    </a>
+                                </li>
+                                <li class="nav-item">
+                                    <a class="nav-link" asp-area="" asp-controller="Account" asp-action="ChangePassword">
+                                        Change Password
+                                    </a>
+                                </li>
+                               // </ul>
+                            }
                     <div class="d-flex align-items-center">
                         @if (!signInManager.IsSignedIn(User))
                         {

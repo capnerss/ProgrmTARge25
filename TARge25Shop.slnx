@@ -2,5 +2,6 @@
   <Project Path="TARge25Shop.ApplicationServices/TARge25Shop.ApplicationServices.csproj" Id="fb1cab64-62d7-4e03-a019-e7777b86b035" />
   <Project Path="TARge25Shop.Core/TARge25Shop.Core.csproj" Id="b4450b2b-008b-4e3f-ba76-bde6cf5e9fd0" />
   <Project Path="TARge25Shop.Data/TARge25Shop.Data.csproj" Id="7388d6a5-79d4-4a6b-ba73-597216f13bb9" />
+  <Project Path="TARge25Shop.RealeastateTest/TARge25Shop.RealeastateTest.csproj" Id="8c974d57-258b-4df3-8634-ca6a0f3ae40b" />
   <Project Path="TARge25Shop/TARge25Shop.csproj" />
 </Solution>
