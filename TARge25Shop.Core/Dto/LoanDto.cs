@@ -1,8 +1,7 @@
 namespace TARge25Shop.Core.Dto
 {
-    /// <summary>
     /// Data Transfer Object for transferring book loan information across application layers.
-    /// </summary>
+
     public class LoanDto
     {
         public int? Id { get; set; }

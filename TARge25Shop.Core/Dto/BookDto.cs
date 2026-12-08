@@ -1,8 +1,7 @@
 namespace TARge25Shop.Core.Dto
 {
-    /// <summary>
     /// Data Transfer Object for creating and updating book records across application layers.
-    /// </summary>
+
     public class BookDto
     {
         public int? Id { get; set; }

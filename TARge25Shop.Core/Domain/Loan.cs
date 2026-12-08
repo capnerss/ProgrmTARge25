@@ -1,8 +1,7 @@
 namespace TARge25Shop.Core.Domain
 {
-    /// <summary>
-    /// Represents a book loan linking a <see cref="Domain.Book"/> and a <see cref="Domain.Reader"/>.
-    /// </summary>
+    /// Represents a book loan linking a Book and a Reader.
+
     public class Loan
     {
         // Unique identifier for the loan record (Primary Key)

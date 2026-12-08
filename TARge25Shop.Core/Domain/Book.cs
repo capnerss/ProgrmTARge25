@@ -1,9 +1,8 @@
 namespace TARge25Shop.Core.Domain
 {
-    /// <summary>
     /// Represents a book entity in the library catalog.
-    /// Has a one-to-many relationship with <see cref="Loan"/> (one book can have multiple loans over time).
-    /// </summary>
+    /// Has a one-to-many relationship with Loan (one book can have multiple loans over time).
+
     public class Book
     {
         // Unique identifier for the book (Primary Key)

@@ -1,9 +1,8 @@
 namespace TARge25Shop.Core.Domain
 {
-    /// <summary>
     /// Represents a registered library reader.
-    /// Has a one-to-many relationship with <see cref="Loan"/> (one reader can have multiple loans).
-    /// </summary>
+    /// Has a one-to-many relationship with Loan (one reader can have multiple loans).
+
     public class Reader
     {
         // Unique identifier for the reader (Primary Key)

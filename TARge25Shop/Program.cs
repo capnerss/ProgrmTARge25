@@ -26,8 +26,7 @@ namespace TARge25Shop
             builder.Services.Configure<EmailSettings>(builder.Configuration.GetSection("EmailSettings"));
             builder.Services.AddScoped<IEmailsServices, EmailsServices>();
 
-            //on vaja alla laadida Microsoft.EntityFrameworkCore.SqlServer NuGet pakett,
-            //et kasutada UseSqlServer meetodit
+            // Database connection configuration (EF Core + SQL Server)
             builder.Services.AddDbContext<TARge25ShopContext>(options =>
                 options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection")));
 
